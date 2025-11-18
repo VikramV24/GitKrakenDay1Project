@@ -1,14 +1,21 @@
 public class GitKrakenTask
 {
-	static class CountThread extends Thread {
-		public void run()
-		{
-
-		}
-	}
-
 	public static void main(String[] args)
 	{
-		CountThread[] arr = new CountThread[1000];
+		Runnable countThread = new CountThread();
+		Thread[] arr = new Thread[1000];
+		for(int i = 0; i<arr.length; i++)
+			arr[i] = new Thread(countThread);
+
+		arr[0].start();
+	}
+}
+
+class CountThread implements Runnable {
+	private int count;
+	public void run()
+	{
+		while(count!=1000000)
+			count++;
 	}
 }
